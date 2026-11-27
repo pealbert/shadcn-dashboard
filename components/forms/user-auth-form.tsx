@@ -2,7 +2,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
@@ -20,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import GithubSignInButton from "../github-auth-button";
 
 const formSchema = z.object({
-	email: z.string().email({ message: "Enter a valid email address" }),
+	email: z.email({ error: "Enter a valid email address" }),
 });
 
 type UserFormValue = z.infer<typeof formSchema>;
@@ -28,7 +27,6 @@ type UserFormValue = z.infer<typeof formSchema>;
 export default function UserAuthForm() {
 	const searchParams = useSearchParams();
 	const callbackUrl = searchParams.get("callbackUrl");
-	const [loading, setLoading] = useState(false);
 	const defaultValues = {
 		email: "demo@gmail.com",
 	};
@@ -38,7 +36,7 @@ export default function UserAuthForm() {
 	});
 
 	const onSubmit = async (data: UserFormValue) => {
-		signIn("credentials", {
+		await signIn("credentials", {
 			email: data.email,
 			callbackUrl: callbackUrl ?? "/dashboard",
 		});
@@ -55,19 +53,14 @@ export default function UserAuthForm() {
 							<FormItem>
 								<FormLabel>Email</FormLabel>
 								<FormControl>
-									<Input
-										type="email"
-										placeholder="Enter your email..."
-										disabled={loading}
-										{...field}
-									/>
+									<Input type="email" placeholder="Enter your email..." {...field} />
 								</FormControl>
 								<FormMessage />
 							</FormItem>
 						)}
 					/>
 
-					<Button disabled={loading} className="ml-auto w-full" type="submit">
+					<Button className="ml-auto w-full" type="submit">
 						Continue With Email
 					</Button>
 				</form>

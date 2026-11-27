@@ -9,6 +9,7 @@ import Providers from "@/components/layout/providers";
 
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -21,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 	const session = await auth();
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<body className={`${inter.className} overflow-hidden`}>
+			<body className={cn("overflow-hidden", inter.className)}>
 				<NextTopLoader showSpinner={false} />
 				<Providers session={session}>{children}</Providers>
 				<Toaster />

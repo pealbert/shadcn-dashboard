@@ -36,10 +36,10 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
 				week: "flex w-full mt-2",
 				day: cn(
 					defaultClassNames.day,
-					"relative p-0 text-center text-sm focus-within:relative focus-within:z-20 [&:has([aria-selected])]:bg-accent",
+					"relative p-0 text-center text-sm focus-within:relative focus-within:z-20 has-aria-[selected]:bg-accent",
 					props.mode === "range"
-						? "[&:has(>.day-range-end)]:rounded-r-md [&:has(>.day-range-start)]:rounded-l-md first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md"
-						: "[&:has([aria-selected])]:rounded-md",
+						? "first:has-aria-[selected]:rounded-l-md last:has-aria-[selected]:rounded-r-md [&:has(>.day-range-end)]:rounded-r-md [&:has(>.day-range-start)]:rounded-l-md"
+						: "has-aria-[selected]:rounded-md",
 				),
 				day_button: cn(
 					buttonVariants({ variant: "ghost" }),

@@ -1,7 +1,6 @@
 "use client";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
-import React, { useState } from "react";
 
 import { DashboardNav } from "@/components/dashboard-nav";
 import { navItems } from "@/constants/data";
@@ -23,7 +22,7 @@ export default function Sidebar({ className }: SidebarProps) {
 		<aside
 			className={cn(
 				`relative hidden h-screen flex-none border-r bg-card transition-[width] duration-500 md:block`,
-				!isMinimized ? "w-72" : "w-[72px]",
+				!isMinimized ? "w-72" : "w-18",
 				className,
 			)}
 		>
