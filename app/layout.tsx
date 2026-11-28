@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 	const session = await auth();
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<body className={cn("overflow-hidden", inter.className)}>
+			<body className={cn("overflow-hidden", inter.className)} suppressHydrationWarning>
 				<NextTopLoader showSpinner={false} />
 				<Providers session={session}>{children}</Providers>
 				<Toaster />

@@ -1,5 +1,5 @@
 "use client";
-import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
@@ -16,8 +16,8 @@ export default function ThemeToggle() {
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
 				<Button variant="outline" size="icon">
-					<SunIcon aria-hidden="true" className="size-[1.2rem] dark:hidden" />
-					<MoonIcon aria-hidden="true" className="hidden size-[1.2rem] dark:block" />
+					<Sun aria-hidden="true" className="size-[1.2rem] text-yellow-600 dark:hidden" />
+					<Moon aria-hidden="true" className="hidden size-[1.2rem] text-blue-400 dark:block" />
 					<span className="sr-only">Toggle theme</span>
 				</Button>
 			</DropdownMenuTrigger>
