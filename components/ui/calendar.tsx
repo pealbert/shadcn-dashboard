@@ -24,11 +24,11 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
 				nav: "space-x-1 flex items-center",
 				button_previous: cn(
 					buttonVariants({ variant: "outline" }),
-					"absolute left-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+					"absolute left-1 size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
 				),
 				button_next: cn(
 					buttonVariants({ variant: "outline" }),
-					"absolute right-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+					"absolute right-1 size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
 				),
 				month_grid: "w-full border-collapse space-y-1",
 				weekdays: "flex",
@@ -43,7 +43,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
 				),
 				day_button: cn(
 					buttonVariants({ variant: "ghost" }),
-					"h-8 w-8 p-0 font-normal aria-selected:opacity-100",
+					"size-8 p-0 font-normal aria-selected:opacity-100",
 				),
 				range_start: "day-range-start",
 				range_end: "day-range-end",
@@ -65,7 +65,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
 								? ChevronRightIcon
 								: ChevronDownIcon;
 
-					return <Icon className={cn("h-4 w-4", className)} {...iconProps} />;
+					return <Icon className={cn("size-4", className)} {...iconProps} />;
 				},
 			}}
 			{...props}
